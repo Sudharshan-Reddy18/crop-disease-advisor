@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy
+# Use the SAME major/minor TensorFlow version as the notebook that trained the model
+# (in Colab run: import tensorflow as tf; print(tf.__version__)).
+tensorflow-cpu>=2.16,<2.21
+# only for running tests:
+pytest
+httpx

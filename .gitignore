@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+*.zip
+kaggle.json
+history.db
+.env
+.DS_Store

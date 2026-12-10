@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b3a">
+  <title>Crop Disease Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 data-i18n="title">Crop Disease Advisor</h1>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        <button type="button" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+      </div>
+    </header>
+
+    <p class="lead" data-i18n="lead">Take a clear photo of one affected leaf, close up and in good light.</p>
+
+    <section class="frame" id="frame" aria-live="polite">
+      <img id="preview" alt="" hidden>
+      <p id="frameHint" data-i18n="frameHint">Your leaf photo will appear here</p>
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+    </section>
+
+    <div class="pick">
+      <label class="btn primary" for="camera" data-i18n="takePhoto">Take photo</label>
+      <label class="btn" for="gallery" data-i18n="choosePhoto">Choose from gallery</label>
+      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="gallery" accept="image/*" hidden>
+    </div>
+
+    <button type="button" id="scan" class="btn go" disabled data-i18n="check">Check disease</button>
+    <p id="status" role="status"></p>
+
+    <article id="result" hidden>
+      <p class="verdict" id="verdict"></p>
+      <h2 id="disease"></h2>
+      <p class="crop" id="crop"></p>
+
+      <div class="conf">
+        <div class="conf-label"><span id="confWord"></span><strong id="confNum"></strong></div>
+        <div class="bar"><div id="confBar"></div></div>
+      </div>
+
+      <div id="details">
+        <h3 data-i18n="symptoms">Symptoms</h3>
+        <p id="symptoms"></p>
+        <div id="treatBlock">
+          <h3 data-i18n="treatment">What to do</h3>
+          <ul id="treatment"></ul>
+        </div>
+        <h3 data-i18n="prevention">Prevention</h3>
+        <ul id="prevention"></ul>
+      </div>
+
+      <div id="alts" hidden>
+        <h3 data-i18n="alsoPossible">Also possible</h3>
+        <ul id="altList"></ul>
+      </div>
+
+      <p class="note" id="disclaimer"></p>
+      <button type="button" id="again" class="btn" data-i18n="again">Check another leaf</button>
+    </article>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

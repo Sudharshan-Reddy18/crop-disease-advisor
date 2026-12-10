@@ -1,0 +1,5 @@
+# For local runs. In Colab/Kaggle only scikit-learn and matplotlib may be missing.
+tensorflow>=2.16,<2.21
+scikit-learn
+matplotlib
+numpy
