@@ -1,0 +1,35 @@
+{
+  "test_accuracy": 0.9646452069282532,
+  "test_loss": 0.11642726510763168,
+  "num_classes": 38,
+  "train_images": 38013,
+  "val_images": 8146,
+  "test_images": 8146,
+  "most_confused": [
+    {
+      "true": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 21
+    },
+    {
+      "true": "Tomato___Early_blight",
+      "predicted": "Tomato___Late_blight",
+      "count": 17
+    },
+    {
+      "true": "Tomato___Early_blight",
+      "predicted": "Tomato___Target_Spot",
+      "count": 14
+    },
+    {
+      "true": "Tomato___Target_Spot",
+      "predicted": "Tomato___healthy",
+      "count": 12
+    },
+    {
+      "true": "Tomato___Early_blight",
+      "predicted": "Tomato___Septoria_leaf_spot",
+      "count": 12
+    }
+  ]
+}
