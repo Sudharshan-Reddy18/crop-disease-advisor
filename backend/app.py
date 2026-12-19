@@ -89,7 +89,17 @@ def log_scan(disease, confidence):
 
 
 # ---------- app ----------
-app = FastAPI(title="Crop Disease Advisor API", version="1.0")
+# The developer pages (/docs, /openapi.json, /history) are OFF for the public.
+# Turn them on only on your own laptop:  set ENABLE_DOCS=1  (PowerShell: $env:ENABLE_DOCS="1")
+ENABLE_DOCS = os.environ.get("ENABLE_DOCS", "0") == "1"
+FRONTEND_DIR = os.environ.get("FRONTEND_DIR", os.path.join(os.path.dirname(BASE_DIR), "frontend"))
+
+app = FastAPI(
+    title="Crop Disease Advisor API", version="1.0",
+    docs_url="/docs" if ENABLE_DOCS else None,
+    redoc_url=None,
+    openapi_url="/openapi.json" if ENABLE_DOCS else None,
+)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -125,9 +135,9 @@ def run_model(x: np.ndarray) -> np.ndarray:
         return MODEL(x, training=False).numpy()[0]
 
 
-@app.get("/")
-def root():
-    return {"name": "Crop Disease Advisor API", "docs": "/docs", "demo_mode": DEMO_MODE}
+@app.get("/api")
+def api_info():
+    return {"name": "Crop Disease Advisor API", "demo_mode": DEMO_MODE}
 
 
 @app.get("/health")
@@ -181,6 +191,8 @@ def predict(file: UploadFile = File(...)):
 
 @app.get("/history")
 def history(limit: int = 20):
+    if not ENABLE_DOCS:  # keep scan history private on the public site
+        raise HTTPException(status_code=404, detail="Not found")
     if not HISTORY_ON:
         return {"scans": []}
     limit = max(1, min(limit, 100))
@@ -189,3 +201,12 @@ def history(limit: int = 20):
                        (limit,)).fetchall()
     con.close()
     return {"scans": [{"time": r[0], "disease": r[1], "confidence": r[2]} for r in rows]}
+
+
+# ---------- the website itself ----------
+# If the ../frontend folder exists, the same address that serves the API also serves the
+# website, so people just open one link. This MUST stay at the very end of the file
+# (API routes above are matched first).
+if os.path.isdir(FRONTEND_DIR):
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="site")
