@@ -3,83 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2f6b3a">
-  <title>Crop Disease Advisor</title>
+  <meta name="theme-color" content="#173f32">
+  <meta name="description" content="AI-assisted crop leaf disease detection and practical crop care guidance.">
+  <title>CropCare — Crop Disease Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1 data-i18n="title">Crop Disease Advisor</h1>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
-        <button type="button" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+  <div class="app-shell">
+    <aside class="side-rail" aria-label="Application navigation">
+      <a class="brand" href="#" aria-label="CropCare home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Crop<span class="brand-light">Care</span></span>
+      </a>
+      <div class="rail-label">WORKSPACE</div>
+      <a class="rail-link active" href="#workspace"><span class="rail-icon">⌂</span><span data-i18n="navHome">Overview</span></a>
+      <a class="rail-link" href="#recentWrap"><span class="rail-icon">◷</span><span data-i18n="navHistory">Scan history</span></a>
+      <div class="rail-bottom">
+        <div class="rail-help-icon">?</div>
+        <div><strong data-i18n="helpTitle">Need help?</strong><p data-i18n="helpText">Use a clear photo for better results.</p></div>
       </div>
-    </header>
+      <div class="rail-foot">CROPCARE <span>•</span> AI ADVISOR</div>
+    </aside>
 
-    <p class="lead" data-i18n="lead">Take a clear photo of one affected leaf, close up and in good light.</p>
-
-    <section class="frame" id="frame" role="button" tabindex="0" aria-label="Add a leaf photo">
-      <img id="preview" alt="Your leaf photo" hidden>
-      <p id="frameHint" data-i18n="frameHint">Tap here to add a leaf photo</p>
-      <span class="scanline" aria-hidden="true"></span>
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
-    </section>
-
-    <div class="pick">
-      <label class="btn primary" for="camera" data-i18n="takePhoto">Take photo</label>
-      <label class="btn" for="gallery" data-i18n="choosePhoto">Choose from gallery</label>
-      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
-      <input type="file" id="gallery" accept="image/*" hidden>
-    </div>
-
-    <button type="button" id="scan" class="btn go" disabled data-i18n="check">Check disease</button>
-    <p id="status" role="status"></p>
-
-    <details class="tips">
-      <summary data-i18n="tipsTitle">Tips for a good photo</summary>
-      <ul id="tipsList"></ul>
-    </details>
-
-    <article id="result" hidden>
-      <p class="verdict" id="verdict"></p>
-      <h2 id="disease"></h2>
-      <p class="crop" id="crop"></p>
-
-      <div class="conf">
-        <div class="ring" id="ring" style="--p:0"><span id="confNum">0%</span></div>
-        <div>
-          <strong id="confWord"></strong>
-          <div class="bar"><div id="confBar"></div></div>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✳</span> Crop<span class="brand-light">Care</span></div>
+        <div class="breadcrumb"><span data-i18n="breadcrumb">Workspace</span><span class="crumb-sep">/</span><strong data-i18n="navHome">Overview</strong></div>
+        <div class="top-actions">
+          <span class="online-indicator"><i></i><span data-i18n="online">AI advisor</span></span>
+          <div class="lang-wrap">
+            <label class="sr-only" for="languageSelect">Language</label>
+            <select id="languageSelect" aria-label="Choose language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+          </div>
         </div>
-      </div>
+      </header>
 
-      <div id="details">
-        <details open class="acc"><summary data-i18n="symptoms">Symptoms</summary><p id="symptoms"></p></details>
-        <details open class="acc" id="treatBlock"><summary data-i18n="treatment">What to do</summary><ul id="treatment"></ul></details>
-        <details class="acc"><summary data-i18n="prevention">Prevention</summary><ul id="prevention"></ul></details>
-      </div>
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">SMARTER CROP CARE STARTS HERE</p>
+          <h1 data-i18n="heading">Healthy crops. <span>Better harvests.</span></h1>
+          <p class="welcome-copy" data-i18n="lead">Upload a photo of an affected leaf and get AI-assisted insights to help you understand what may be happening.</p>
+        </div>
+        <div class="season-chip"><span>✦</span><span data-i18n="season">Your crop health companion</span></div>
+      </section>
 
-      <details class="acc" id="alts" hidden><summary data-i18n="alsoPossible">Also possible</summary><ul id="altList"></ul></details>
+      <section class="info-strip" aria-label="How it works">
+        <div class="info-item"><span class="info-number">01</span><div><strong data-i18n="stepOne">Add a leaf photo</strong><small data-i18n="stepOneSub">Use your camera or gallery</small></div></div>
+        <span class="info-arrow">→</span>
+        <div class="info-item"><span class="info-number">02</span><div><strong data-i18n="stepTwo">Run AI analysis</strong><small data-i18n="stepTwoSub">The model checks the image</small></div></div>
+        <span class="info-arrow">→</span>
+        <div class="info-item"><span class="info-number">03</span><div><strong data-i18n="stepThree">Review guidance</strong><small data-i18n="stepThreeSub">Explore symptoms and next steps</small></div></div>
+      </section>
 
-      <p class="note" id="disclaimer"></p>
-      <div class="row">
-        <button type="button" id="share" class="btn" data-i18n="share">Share result</button>
-        <button type="button" id="again" class="btn primary" data-i18n="again">Check another leaf</button>
-      </div>
-    </article>
+      <section class="workspace-grid" id="workspace">
+        <section class="panel upload-panel" aria-labelledby="uploadTitle">
+          <div class="panel-heading">
+            <div><p class="eyebrow" data-i18n="analysisLabel">IMAGE ANALYSIS</p><h2 id="uploadTitle" data-i18n="uploadTitle">Upload leaf image</h2></div>
+            <span class="step-pill">STEP 01</span>
+          </div>
+          <p class="panel-copy" data-i18n="uploadCopy">Choose one clear, affected leaf. A close-up photo in natural light works best.</p>
 
-    <section id="recentWrap" hidden>
-      <h3 data-i18n="recent">Recent checks</h3>
-      <ul id="recent"></ul>
-    </section>
-  </main>
+          <section class="drop-zone" id="frame" role="button" tabindex="0" aria-label="Add a leaf photo">
+            <img id="preview" alt="Selected leaf preview" hidden>
+            <div class="drop-content" id="dropContent">
+              <div class="upload-symbol" aria-hidden="true"><span>↑</span></div>
+              <strong id="frameHint" data-i18n="frameHint">Drop your leaf photo here</strong>
+              <span data-i18n="dropSub">or browse files from your device</span>
+              <small data-i18n="fileTypes">JPG, PNG or WebP · Maximum 8 MB</small>
+            </div>
+            <div class="image-overlay" id="imageOverlay" hidden><span data-i18n="imageReady">Image ready for analysis</span><span class="overlay-check">✓</span></div>
+            <span class="scanline" aria-hidden="true"></span>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </section>
 
+          <div class="pick-actions">
+            <label class="button button-secondary" for="camera"><span class="button-icon">◎</span><span data-i18n="takePhoto">Take photo</span></label>
+            <label class="button button-outline" for="gallery"><span class="button-icon">▧</span><span data-i18n="choosePhoto">Browse files</span></label>
+            <input type="file" id="camera" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+            <input type="file" id="gallery" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+          <button type="button" id="scan" class="button button-primary scan-button" disabled><span class="scan-button-icon">✦</span><span data-i18n="check">Analyze leaf</span><span class="button-arrow">→</span></button>
+          <p id="status" class="status-message" role="status" aria-live="polite"></p>
+
+          <details class="photo-tips">
+            <summary><span class="tip-icon">✧</span><span data-i18n="tipsTitle">Tips for a better result</span><span class="summary-plus">+</span></summary>
+            <ul id="tipsList"></ul>
+          </details>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="resultTitle">
+          <div class="panel-heading">
+            <div><p class="eyebrow" data-i18n="resultLabel">YOUR ANALYSIS</p><h2 id="resultTitle" data-i18n="resultTitle">Detection results</h2></div>
+            <span class="result-sparkle">✳</span>
+          </div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration" aria-hidden="true">
+              <div class="empty-orbit orbit-one"></div><div class="empty-orbit orbit-two"></div>
+              <div class="leaf-art">♧</div><span class="empty-spark spark-a">✦</span><span class="empty-spark spark-b">✧</span>
+            </div>
+            <h3 data-i18n="emptyTitle">Your results will appear here</h3>
+            <p data-i18n="emptyCopy">Upload a leaf image and start an analysis to see the detected condition and recommended guidance.</p>
+            <div class="privacy-note"><span>⌑</span><span data-i18n="privacy">Your photo is used for analysis, not displayed publicly.</span></div>
+          </div>
+
+          <article id="result" hidden>
+            <div class="result-status-row"><p class="verdict" id="verdict"></p><span class="result-tag" id="resultTag" data-i18n="aiAssessment">AI ASSESSMENT</span></div>
+            <h3 class="disease-name" id="disease"></h3>
+            <p class="crop" id="crop"></p>
+            <div class="confidence-card">
+              <div class="ring" id="ring" style="--p:0"><span id="confNum">0%</span></div>
+              <div class="confidence-copy"><strong id="confWord"></strong><span data-i18n="confidenceLabel">Model confidence</span><div class="bar"><div id="confBar"></div></div></div>
+            </div>
+            <div id="details" class="result-details">
+              <details open class="acc"><summary><span class="detail-icon">⌕</span><span data-i18n="symptoms">Observed symptoms</span></summary><p id="symptoms"></p></details>
+              <details open class="acc" id="treatBlock"><summary><span class="detail-icon">✚</span><span data-i18n="treatment">Suggested next steps</span></summary><ul id="treatment"></ul></details>
+              <details class="acc"><summary><span class="detail-icon">❋</span><span data-i18n="prevention">Prevention</span></summary><ul id="prevention"></ul></details>
+            </div>
+            <details class="acc alternatives" id="alts" hidden><summary data-i18n="alsoPossible">Other possible matches</summary><ul id="altList"></ul></details>
+            <p class="note" id="disclaimer"></p>
+            <div class="result-actions"><button type="button" id="share" class="button button-outline"><span>↗</span><span data-i18n="share">Share result</span></button><button type="button" id="again" class="button button-secondary"><span>＋</span><span data-i18n="again">Analyze another leaf</span></button></div>
+          </article>
+        </section>
+      </section>
+
+      <section id="recentWrap" class="panel history-panel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow" data-i18n="historyLabel">YOUR ACTIVITY</p><h2 data-i18n="recent">Recent analyses</h2></div><span class="history-count" id="historyCount"></span></div>
+        <ul id="recent"></ul>
+      </section>
+
+      <footer class="page-footer"><span>© 2026 CropCare</span><span data-i18n="footerText">AI-assisted insights for more informed crop care.</span><span class="footer-dot">●</span></footer>
+    </main>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
   <script src="script.js"></script>
