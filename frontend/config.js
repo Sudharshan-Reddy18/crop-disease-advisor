@@ -1,7 +1,7 @@
-// Leave API_URL empty ("") when the website is opened from the same address as the API
-// (for example the Cloudflare tunnel address, which serves BOTH the site and the API).
-// Only fill it in if the website is hosted somewhere else (e.g. Netlify), like:
-//   API_URL: "https://labels-fog-race-submission.trycloudflare.com"   (no slash at the end)
+// Leave API_URL empty when the frontend and FastAPI backend are served
+// from the same origin. For a separately hosted frontend (for example,
+// Netlify), enter the base URL of your deployed FastAPI service here.
+// Do not add a trailing slash.
 window.APP_CONFIG = {
   API_URL: ""
 };
